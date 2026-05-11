@@ -1,0 +1,375 @@
+import { Feather, MaterialCommunityIcons } from "@expo/vector-icons";
+import { useNavigation } from "@react-navigation/native";
+import React from "react";
+import { useRouter } from "expo-router";
+import {
+  Dimensions,
+  FlatList,
+  Image,
+  SafeAreaView,
+  StatusBar,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
+} from "react-native";
+
+const { width: SCREEN_WIDTH } = Dimensions.get("window");
+const PRODUCTS = [
+  {
+    id: "1",
+    title: "Gopix 4 Second",
+    views: 3,
+    stock: 2,
+    price: 1200000,
+    image: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRrh0NELbPY0CXzz4GDWRSqbw6-OoZ8jxMWsw&s",
+  },
+  {
+    id: "2",
+    title: "Barble Murah",
+    views: 134,
+    stock: 15,
+    price: 60000,
+    image: "https://siplah-oss.tokoladang.co.id/merchant/29282/product/NwQUWAqeXjvk6hVrZL6vIaRo1e2oqSmTMznx3jOZ.jpg",
+  },
+  {
+    id: "3",
+    title: "Sembako Gratis",
+    views: 431,
+    stock: 0,
+    price: 0,
+    image: "https://www.usahadagang.com/wp-content/uploads/2024/07/Sembako.jpg",
+  },
+];
+
+const formatCurrency = (num) => {
+  if (num === null || num === undefined) return "-";
+  return "Rp" + num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+};
+
+export default function App() {
+    const router = useRouter();
+  const  goToBarang = () => {
+  router.push("/barang");
+  }
+  const goToList = () => {
+  router.push("/list");
+  }
+    const  goToPesanan = () => {
+  router.push("/pesanan");
+  }
+  const goToSaya = () => {
+  router.push("/saya");
+  }
+  const  goToBeranda = () => {
+  router.push("/home");
+  };
+
+
+
+  // const navigation = useNavigation();
+
+  // const goToBarang = () => navigation.navigate("barang");
+  // const goToList = () => navigation.navigate("list");
+  // const goToPesanan = () => navigation.navigate("pesanan");
+  // const goToSaya = () => navigation.navigate("saya");
+  // const goToBeranda = () => navigation.navigate("home");
+
+  const renderProduct = ({ item }) => {
+    const hasImage = item.image && item.image.length > 0;
+    return (
+      <View style={styles.productCard}>
+        {hasImage ? (
+          <Image source={{ uri: item.image }} style={styles.productImage} />
+        ) : (
+          <View style={[styles.productImage, styles.imagePlaceholder]}>
+            <Text style={styles.placeholderText}>No Image</Text>
+          </View>
+        )}
+        <View style={styles.productRight}>
+          <Text style={styles.productTitle}>{item.title}</Text>
+
+          <View style={styles.metaRow}>
+            <Feather name="eye" size={14} color="#555" />
+            <Text style={styles.metaText}> {item.views}</Text>
+          </View>
+
+          <Text style={styles.stockText}>Stok {item.stock}</Text>
+          <Text style={styles.priceText}>{formatCurrency(item.price)}</Text>
+        </View>
+      </View>
+    );
+  };
+
+  return (
+    <SafeAreaView style={styles.safe}>
+      <StatusBar barStyle="dark-content" />
+      <View style={styles.container}>
+        {/* Header */}
+        <View style={styles.header}>
+          <Text style={styles.logoText}>UDIN SHOP</Text>
+          <View style={styles.headerIcons} />
+        </View>
+
+        {/* Profile */}
+        <View style={styles.profileRow}>
+          <Image
+            source={{
+              uri: "https://www.sydneycriminallawyers.com.au/app/uploads/2015/07/toy-gun.jpg",
+            }}
+            style={styles.avatar}
+          />
+          <View style={{ marginLeft: 12 }}>
+            <Text style={styles.profileName}>Jamal Gun</Text>
+            <Text style={styles.profileSub}>Gun Shop</Text>
+          </View>
+        </View>
+
+        {/* Stats card */}
+        <View style={styles.statsCard}>
+          <View style={styles.statsInner}>
+            <View style={styles.statItem}>
+              <Text style={styles.statNumber}>4534</Text>
+              <Text style={styles.statLabel}>Terjual</Text>
+            </View>
+            <View style={styles.statItem}>
+              <Text style={styles.statNumber}>43</Text>
+              <Text style={styles.statLabel}>Produk</Text>
+            </View>
+            <View style={styles.statItem}>
+              <Text style={styles.statNumber}>200.000</Text>
+              <Text style={styles.statLabel}>RP</Text>
+            </View>
+          </View>
+        </View>
+
+        {/* Product list wrapper */}
+        <View style={styles.listWrapper}>
+          <FlatList
+            data={PRODUCTS}
+            keyExtractor={(i) => i.id}
+            renderItem={renderProduct}
+            contentContainerStyle={{ paddingVertical: 12, paddingBottom: 90 }}
+            showsVerticalScrollIndicator={false}
+          />
+        </View>
+
+        {/* Bottom tab bar  */}
+        <View style={styles.tabBar}>
+          <TouchableOpacity style={styles.tabBtn} onPress={goToBarang}>
+            <MaterialCommunityIcons
+              name="cube-outline"
+              size={18}
+              color="#666"
+            />
+            <Text style={styles.tabLabelGray}>Barang</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.tabBtn} onPress={goToList}>
+            <MaterialCommunityIcons
+              name="view-list-outline"
+              size={18}
+              color="#666"
+            />
+            <Text style={styles.tabLabelGray}>List</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.tabBtn} onPress={goToBeranda}>
+            <MaterialCommunityIcons
+              name="home-outline"
+              size={18}
+              color="#4b4bff"
+            />
+            <Text style={styles.tabLabel}>Beranda</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.tabBtn} onPress={goToPesanan}>
+            <MaterialCommunityIcons
+              name="cart-outline"
+              size={18}
+              color="#666"
+            />
+            <Text style={styles.tabLabelGray}>Pesanan</Text>
+          </TouchableOpacity>
+          <TouchableOpacity style={styles.tabBtn} onPress={goToSaya}>
+            <MaterialCommunityIcons
+              name="account-circle-outline"
+              size={18}
+              color="#666"
+            />
+            <Text style={styles.tabLabelGray}>Saya</Text>
+          </TouchableOpacity>
+        </View>
+      </View>
+    </SafeAreaView>
+  );
+}
+
+const BORDER_COLOR = "#6e6cff";
+
+const styles = StyleSheet.create({
+  safe: {
+    flex: 1,
+    backgroundColor: "#f2f3f4",
+  },
+  container: {
+    flex: 1,
+    marginHorizontal: 14,
+  },
+  header: {
+    height: 46,
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    marginTop: 9,
+  },
+  logoText: {
+    fontSize: 18,
+    fontWeight: "700",
+    letterSpacing: 1,
+  },
+  headerIcons: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+  iconBtn: {
+    marginLeft: 8,
+    padding: 6,
+    borderRadius: 8,
+    backgroundColor: "#fff",
+    elevation: 1,
+  },
+  profileRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingVertical: 12,
+  },
+  avatar: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    borderWidth: 2,
+    borderColor: "#eee",
+  },
+  profileName: {
+    fontSize: 16,
+    fontWeight: "700",
+  },
+  profileSub: {
+    fontSize: 12,
+    color: "#777",
+    marginTop: 2,
+  },
+  statsCard: {
+    borderWidth: 1.4,
+    borderColor: BORDER_COLOR,
+    borderRadius: 10,
+    padding: 12,
+    backgroundColor: "#fff",
+    marginBottom: 12,
+  },
+  statsInner: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+  },
+  statItem: {
+    alignItems: "center",
+    width: (SCREEN_WIDTH - 56) / 3,
+  },
+  statNumber: {
+    fontSize: 18,
+    fontWeight: "700",
+    color: "#5050ff",
+  },
+  statLabel: {
+    fontSize: 12,
+    color: "#555",
+    marginTop: 4,
+  },
+  listWrapper: {
+    flex: 1,
+    borderWidth: 1.2,
+    borderColor: BORDER_COLOR,
+    borderRadius: 8,
+    padding: 10,
+    backgroundColor: "#fff",
+  },
+  productCard: {
+    flexDirection: "row",
+    marginBottom: 14,
+    borderRadius: 8,
+    backgroundColor: "#fafafa",
+    padding: 8,
+    alignItems: "center",
+    elevation: 1,
+  },
+  productImage: {
+    width: 96,
+    height: 80,
+    borderRadius: 6,
+    backgroundColor: "#ddd",
+  },
+  imagePlaceholder: {
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  placeholderText: {
+    color: "#666",
+    fontSize: 12,
+  },
+  productRight: {
+    flex: 1,
+    paddingLeft: 12,
+    justifyContent: "space-between",
+  },
+  productTitle: {
+    fontSize: 15,
+    fontWeight: "700",
+    color: "#333",
+  },
+  metaRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    marginTop: 6,
+  },
+  metaText: {
+    color: "#666",
+    fontSize: 13,
+  },
+  stockText: {
+    color: "#666",
+    fontSize: 13,
+    marginTop: 4,
+  },
+  priceText: {
+    color: "#d40000",
+    fontWeight: "700",
+    marginTop: 6,
+  },
+  tabBar: {
+    position: "absolute",
+    left: 14,
+    right: 14,
+    bottom: 12,
+    height: 45,
+    backgroundColor: "#fff",
+    borderRadius: 12,
+    flexDirection: "row",
+    justifyContent: "space-around",
+    alignItems: "center",
+    borderWidth: 1,
+    borderColor: "#e6e6e6",
+    elevation: 6,
+  },
+  tabBtn: {
+    alignItems: "center",
+    justifyContent: "center",
+  },
+  tabLabel: {
+    fontSize: 11,
+    color: "#4b4bff",
+    marginTop: 2,
+  },
+  tabLabelGray: {
+    fontSize: 11,
+    color: "#777",
+    marginTop: 2,
+  },
+});
